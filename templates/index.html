@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoBot | Bienestar IUE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="light">
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo-mark">IB</div>
+                <div>
+                    <span class="brand-title">InfoBot</span>
+                    <span class="brand-slogan">Asistente de bienestar universitario</span>
+                </div>
+            </div>
+            <div class="top-actions">
+                <button id="themeToggle" class="ghost-btn">Modo oscuro</button>
+                <button class="pill-btn">Login IUE</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero-panel">
+                <div class="hero-copy">
+                    <span class="eyebrow">Bienvenido a InfoBot</span>
+                    <h1>Tu asistente de bienestar universitario.</h1>
+                    <p>Explora servicios, programas, eventos y apoyo académico con una plataforma inteligente diseñada para los estudiantes de la IUE.</p>
+                    <div class="hero-ctas">
+                        <button class="primary-btn" onclick="scrollToSection('programs')">Explorar programas</button>
+                        <button class="secondary-btn" onclick="scrollToSection('chatbot')">Hablar con InfoBot</button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-stats">
+                        <div>
+                            <strong>7</strong>
+                            <span>Categorías</span>
+                        </div>
+                        <div>
+                            <strong>12842</strong>
+                            <span>Participantes</span>
+                        </div>
+                    </div>
+                    <div class="hero-widget">
+                        <div class="widget-header">
+                            <span>InfoBot AI</span>
+                            <span class="status-dot online">ONLINE</span>
+                        </div>
+                        <div class="widget-body">
+                            <p>Hola Alex! Estoy aquí para ayudarte con horarios, inscripciones y recursos del bienestar IUE.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="search-section" id="search">
+                <div class="search-card">
+                    <h2>Buscador inteligente</h2>
+                    <p>Escribe palabras clave y encuentra el programa ideal en segundos.</p>
+                    <div class="search-field">
+                        <input id="searchInput" type="text" placeholder="Buscar programas, becas o eventos..." aria-label="Buscar programas">
+                        <button id="searchBtn">Buscar</button>
+                    </div>
+                </div>
+                <div class="notification-panel">
+                    <div class="notification-header">
+                        <h3>Notificaciones</h3>
+                        <span id="notificationCount">3 nuevas</span>
+                    </div>
+                    <div id="notificationList" class="notification-list"></div>
+                </div>
+            </section>
+
+            <section class="categories" id="programs">
+                <div class="section-head">
+                    <h2>Programas de Bienestar</h2>
+                    <p>Organizados por categorías para que encuentres el apoyo que necesitas rápidamente.</p>
+                </div>
+                <div class="category-grid">
+                    <article class="category-card blue">
+                        <h3>Salud física y mental</h3>
+                        <p>Actividades y acompañamiento para tu equilibrio integral.</p>
+                    </article>
+                    <article class="category-card green">
+                        <h3>Deportes</h3>
+                        <p>Torneos, clases y espacios para mantenerte activo.</p>
+                    </article>
+                    <article class="category-card violet">
+                        <h3>Cultura y arte</h3>
+                        <p>Talleres creativos, exposiciones y eventos culturales.</p>
+                    </article>
+                    <article class="category-card yellow">
+                        <h3>Becas y apoyos económicos</h3>
+                        <p>Convocatorias, recursos y asesoría financiera.</p>
+                    </article>
+                    <article class="category-card pink">
+                        <h3>Orientación psicológica</h3>
+                        <p>Atención confidencial y mentoría emocional.</p>
+                    </article>
+                    <article class="category-card cyan">
+                        <h3>Eventos universitarios</h3>
+                        <p>Agenda activa con las mejores actividades de la IUE.</p>
+                    </article>
+                    <article class="category-card orange">
+                        <h3>Talleres académicos</h3>
+                        <p>Capacitaciones que impulsan tu rendimiento.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="program-panel">
+                <div class="section-head">
+                    <h2>Explora los programas</h2>
+                    <p>Guarda favoritos, revisa inscripciones y descubre beneficios.</p>
+                </div>
+                <div id="programCards" class="program-grid"></div>
+            </section>
+
+            <section class="layout-two" id="chatbot">
+                <div class="panel-card chatbot-card">
+                    <div class="section-head">
+                        <h2>Chatbot IA</h2>
+                        <p>Pregunta sobre horarios, inscripciones, requisitos y beneficios.</p>
+                    </div>
+                    <div class="chat-frame" id="chatFrame">
+                        <div class="message bot-message">Hola, soy InfoBot. ¿En qué te puedo ayudar hoy?</div>
+                    </div>
+                    <div class="chat-input-row">
+                        <input id="chatInput" type="text" placeholder="Escribe tu pregunta...">
+                        <button id="sendChat">Enviar</button>
+                    </div>
+                </div>
+
+                <div class="panel-card admin-panel">
+                    <div class="section-head">
+                        <h2>Panel Administrativo</h2>
+                        <p>Agrega, edita o elimina programas de bienestar con facilidad.</p>
+                    </div>
+                    <form id="adminForm" class="admin-form">
+                        <input id="adminTitle" type="text" placeholder="Título del programa" required>
+                        <select id="adminCategory" required>
+                            <option value="Salud física y mental">Salud física y mental</option>
+                            <option value="Deportes">Deportes</option>
+                            <option value="Cultura y arte">Cultura y arte</option>
+                            <option value="Becas y apoyos económicos">Becas y apoyos económicos</option>
+                            <option value="Orientación psicológica">Orientación psicológica</option>
+                            <option value="Eventos universitarios">Eventos universitarios</option>
+                            <option value="Talleres académicos">Talleres académicos</option>
+                        </select>
+                        <input id="adminSchedule" type="text" placeholder="Horario / Fecha" required>
+                        <input id="adminLocation" type="text" placeholder="Ubicación" required>
+                        <textarea id="adminDescription" placeholder="Descripción breve" rows="3" required></textarea>
+                        <textarea id="adminBenefits" placeholder="Beneficios" rows="2" required></textarea>
+                        <div class="admin-actions">
+                            <button type="submit" class="primary-btn">Guardar programa</button>
+                            <button type="button" class="secondary-btn" id="adminReset">Limpiar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="calendar-section" id="calendar">
+                <div class="section-head">
+                    <h2>Calendario de Eventos</h2>
+                    <p>Fechas dinámicas para actividades, talleres y convocatorias en la IUE.</p>
+                </div>
+                <div class="calendar-grid" id="calendarCards"></div>
+            </section>
+
+            <section class="profile-section">
+                <div class="profile-card">
+                    <div class="profile-meta">
+                        <div class="avatar">AR</div>
+                        <div>
+                            <h3>Alex Rivers</h3>
+                            <p>Estudiante de Ciencia de la Computación • IUE ID: 20240012</p>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div>
+                            <strong id="favCount">3</strong>
+                            <span>Favoritos</span>
+                        </div>
+                        <div>
+                            <strong>5</strong>
+                            <span>Inscripciones</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="favorites-card">
+                    <div class="section-head">
+                        <h2>Perfil del estudiante</h2>
+                        <p>Guarda programas favoritos y revisa tus compromisos académicos.</p>
+                    </div>
+                    <div id="favoriteList" class="favorite-list"></div>
+                </div>
+            </section>
+
+            <section class="about-section" id="about">
+                <div class="section-head">
+                    <h2>Acerca de InfoBot</h2>
+                    <p>InfoBot es una plataforma digital creada para mejorar el acceso al bienestar universitario de los estudiantes de la IUE.</p>
+                </div>
+                <div class="about-grid">
+                    <article class="about-card">
+                        <h3>Visión</h3>
+                        <p>Ser la herramienta de referencia para encontrar apoyos, talleres y eventos institucionales con rapidez y claridad.</p>
+                    </article>
+                    <article class="about-card">
+                        <h3>Misión</h3>
+                        <p>Facilitar información, aumentar la participación estudiantil y potenciar el uso de los servicios de bienestar de la IUE.</p>
+                    </article>
+                    <article class="about-card">
+                        <h3>Compromiso</h3>
+                        <p>Diseñar una experiencia confiable, accesible y adaptada al contexto universitario moderno.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            <div>© 2026 InfoBot IUE. Plataforma de bienestar universitario.</div>
+            <div class="footer-links">
+                <a href="#about">Acerca de</a>
+                <a href="#calendar">Eventos</a>
+            </div>
+        </footer>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
